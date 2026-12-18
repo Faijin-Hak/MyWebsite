@@ -48,17 +48,17 @@ function renderButtons() {
 // Function para ipakita ang mensahe sa bagong page (using template)
 function showMessage(index) {
     const friend = friends[index];
-
-    // Gumawa ng bagong HTML content
+    
     const newPage = `
         <!DOCTYPE html>
         <html lang="fil">
         <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <meta name="theme-color" content="#667eea">
             <title>Mensahe para kay ${friend.name}</title>
             <style>
-                * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+                * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; -webkit-tap-highlight-color: transparent; }
                 body {
                     min-height: 100vh;
                     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -110,7 +110,7 @@ function showMessage(index) {
                     background: linear-gradient(135deg, #667eea, #764ba2);
                     color: white;
                     border: none;
-                    padding: 12px 30px;
+                    padding: 14px 30px;
                     border-radius: 25px;
                     font-size: 16px;
                     font-weight: bold;
@@ -118,10 +118,21 @@ function showMessage(index) {
                     text-decoration: none;
                     display: inline-block;
                     transition: all 0.3s ease;
+                    min-height: 48px;
+                    touch-action: manipulation;
                 }
-                .back-btn:hover {
-                    transform: translateY(-3px);
-                    box-shadow: 0 10px 20px rgba(102,126,234,0.4);
+                .back-btn:active {
+                    transform: scale(0.97);
+                }
+
+                /* MOBILE */
+                @media (max-width: 600px) {
+                    body { padding: 10px; align-items: flex-start; padding-top: 20px; }
+                    .card { padding: 25px 18px; border-radius: 16px; }
+                    .profile-pic { width: 110px; height: 110px; border-width: 4px; }
+                    h1 { font-size: 22px; margin-bottom: 15px; }
+                    .message { font-size: 15px; padding: 16px; line-height: 1.6; }
+                    .back-btn { padding: 13px 25px; font-size: 15px; width: 100%; }
                 }
             </style>
         </head>
@@ -136,8 +147,7 @@ function showMessage(index) {
         </body>
         </html>
     `;
-
-    // Buksan sa bagong tab
+    
     const newWindow = window.open('', '_blank');
     newWindow.document.write(newPage);
     newWindow.document.close();

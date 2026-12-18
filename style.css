@@ -3,6 +3,7 @@
     padding: 0;
     box-sizing: border-box;
     font-family: 'Segoe UI', Tahoma, sans-serif;
+    -webkit-tap-highlight-color: transparent; /* tanggal ang blue highlight sa mobile */
 }
 
 body {
@@ -12,6 +13,7 @@ body {
     justify-content: center;
     align-items: center;
     padding: 20px;
+    overflow-x: hidden;
 }
 
 .container {
@@ -53,6 +55,8 @@ h1 {
     cursor: pointer;
     transition: all 0.3s ease;
     box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    min-height: 60px; /* mas malaki = mas madaling pindutin sa phone */
+    touch-action: manipulation; /* mas mabilis ang tap response */
 }
 
 .friend-btn:hover {
@@ -62,4 +66,50 @@ h1 {
 
 .friend-btn:active {
     transform: translateY(0) scale(0.98);
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+        align-items: flex-start; /* para hindi mag-clip sa taas sa phone */
+        padding-top: 20px;
+    }
+
+    .container {
+        padding: 25px 18px;
+        border-radius: 16px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .friends-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 buttons per row sa phone */
+        gap: 10px;
+    }
+
+    .friend-btn {
+        padding: 18px 10px;
+        font-size: 16px;
+        min-height: 70px;
+        border-radius: 12px;
+    }
+}
+
+/* Napakaliit na screen (hal. iPhone SE) */
+@media (max-width: 360px) {
+    .friends-grid {
+        grid-template-columns: 1fr; /* 1 button per row */
+    }
+
+    h1 {
+        font-size: 20px;
+    }
 }
