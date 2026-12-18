@@ -17,7 +17,7 @@ const friends = [
     },
     {
         name: "Sed",
-        image: "images/sed.png",
+        image: "images/faijin1.jpg",
         message: "Sed, ikaw ang pinaka-chill na kaibigan ko. Salamat sa lahat ng advice at support. Keep smiling!"
     },
     {
